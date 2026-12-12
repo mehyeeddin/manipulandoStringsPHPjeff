@@ -1,0 +1,11 @@
+<?php
+  $nome = readline("Insira o seu nome: ");
+
+  print("\n\nSeu nome tem " . mb_strlen($nome) . " caracteres.\n");
+  print("Caixa Alta: " . strtoupper($nome) . "\n");
+  print("Caixa Baixa: " . strtolower($nome) . "\n");
+
+  $arrayNome = explode(' ', $nome);
+
+  print("Primeiro Nome: " . $arrayNome[0] . "\n");
+?>
