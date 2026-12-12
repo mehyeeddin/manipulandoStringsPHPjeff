@@ -1,0 +1,18 @@
+<?php
+  $livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+
+  $lista = [
+    "Chapeleiro" => preg_match_all('/\bChapeleiro\b/u', $livro),
+    "Coelho" => preg_match_all('/\bCoelho\b/u', $livro),
+    "Gato" => preg_match_all('/\bGato\b/u', $livro),
+    "Lagarta" => preg_match_all('/\bLagarta\b/u', $livro),
+    "Duquesa" => preg_match_all('/\bDuquesa\b/u', $livro),
+    "Lebre" => preg_match_all('/\bLebre\b/u', $livro),
+    "Grifo" => preg_match_all('/\bGrifo\b/u', $livro),
+    "Tartaruga" => preg_match_all('/\bTartaruga\b/u', $livro)
+  ];
+
+  arsort($lista);
+
+  print_r($lista);
+?>
