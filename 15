@@ -1,0 +1,14 @@
+<?php
+  $livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+
+  // Contar com expressão regular, pois o texto pode conter \n
+  $exclamacao = substr_count($livro, '!');
+  $interrogacao = substr_count($livro, '?');
+
+  if( $exclamacao > $interrogacao )
+    echo "Exclamativo";
+  elseif ($interrogacao > $exclamacao)
+    echo "Interrogativo";
+  else
+    echo "Equilibrado";
+?>
