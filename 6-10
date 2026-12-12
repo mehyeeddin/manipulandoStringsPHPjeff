@@ -1,0 +1,20 @@
+<?php
+  $livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+
+  print("Tamanho em bytes: " . strlen($livro) . " tamanho em caracteres " . mb_strlen($livro, "UTF-8"));
+
+  // 7_ Por que um representa o espaço ocupado na memoria em bytes e o outro a quantidade de caracteres.
+
+  print("\nQuantidade de Linhas: " . substr_count($livro,"\n"));
+  print("\nAlice aparece " . substr_count($livro,"Alice") . "vezes.");
+
+  $alice = substr_count($livro,"alice");
+
+  print("\n\n10.a) " . $alice);
+
+  $alice = substr_count(mb_strtolower($livro),"alice");
+
+  print("\n\n10.b) " . $alice);
+
+  // 10_ Mudou pois antes no texto tinha o nome própio Alice e ao deixar minusculo temos parcelas de alice minusculo
+?>
