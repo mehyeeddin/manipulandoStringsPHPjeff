@@ -1,0 +1,22 @@
+<?php
+  $livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+
+  // Contar com expressão regular, pois o texto pode conter \n
+  $livroExplodido =  preg_split('/\s+/u', $livro);
+
+  $maiorPalavra = [
+    'palavra' => null,
+    'letras' => 0
+  ];
+
+  foreach($livroExplodido as $palavra) {
+    $tamanho = mb_strlen($palavra);
+
+    if($tamanho > $maiorPalavra['letras']) {
+        $maiorPalavra['letras'] = $tamanho;
+        $maiorPalavra['palavra'] = $palavra;
+    }
+  }
+
+  print_r($maiorPalavra);
+?>
