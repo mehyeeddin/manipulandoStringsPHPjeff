@@ -1,0 +1,15 @@
+<?php
+  $livro = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt?utm_source=chatgpt.com");
+
+  print("O sufixo mente contando com substr_count aparece " . substr_count($livro, "mente") . " vezes.\n" );
+
+  print("substr count rei: " . substr_count($livro, "rei") . " preg_match_all " . preg_match_all('/\brei\b/u', $livro));
+  print("\nsubstr count gato: " . substr_count($livro, "gato") . " preg_match_all " . preg_match_all('/\bgato\b/u', $livro));
+  print("\nsubstr count a: " . substr_count($livro, "a") . " preg_match_all " . preg_match_all('/\ba\b/u', $livro));
+
+  // A expressão regular conta apenas de acordo com a regra imposta da busca, nesse caso ele vai contar a ocorrencia da palavra em si.
+  // Já o substr_count conta as sequencias de lestras que resulta no que está procurando.
+
+  // OBS: considerei o rei e o gato como substantivos comuns.
+  
+?>
